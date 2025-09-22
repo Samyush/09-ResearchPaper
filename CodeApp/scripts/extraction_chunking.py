@@ -7,20 +7,6 @@ from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 import os
 
-# def get_new_pdf_files():
-#     all_items = os.listdir(pdf_path)
-#     pdf_files = [os.path.join(pdf_path, item) for item in all_items if item.endswith('.pdf')]
-#     processed_log_file = processed_log_files
-#     if os.path.exists(processed_log_file):
-#         with open(processed_log_file, 'r') as f:
-#             processed_files = json.load(f)
-#     else:
-#         processed_files = set()
-#     new_pdf_files = [file for file in pdf_files if file not in processed_files]
-#
-#     print(f"📄 Total PDFs: {len(pdf_files)}")
-#     print(f"🆕 New PDFs to process: {len(new_pdf_files)}")
-
 class ExtractionChunking:
 
     pdf_files = None
@@ -70,14 +56,15 @@ class ExtractionChunking:
         if batch:
             yield batch
 
-
-    def load_processed(self):
+    @staticmethod
+    def load_processed():
         if os.path.exists(processed_log_files):
             with open(processed_log_files, "r") as f:
                 return set(json.load(f))
         return set()
 
-    def save_processed(self, processed_set):
+    @staticmethod
+    def save_processed(processed_set):
         with open(processed_log_files, "w") as f:
             json.dump(sorted(processed_set), f, indent=2)
 
@@ -114,7 +101,19 @@ class ExtractionChunking:
         print(f"✅ Vector DB updated. Added {total_added} chunks.")
 
         # 4) Update processed log
-        processed = ExtractionChunking.load_processed(self)
+        processed = ExtractionChunking.load_processed()
         processed.update(os.path.basename(p) for p in new_pdf_files)
         self.save_processed(processed)
         print(f"📝 Logged {len(new_pdf_files)} new files.")
+
+
+    def hit(self):
+        all_items = os.listdir(pdf_path)
+        pdf_files = [os.path.join(pdf_path, item) for item in all_items if item.endswith('.pdf')]
+
+        processed = self.load_processed()
+        new_pdfs =  [f for f in pdf_files if os.path.basename(f) not in processed]
+
+        print(f"📄 Total PDFs: {len(pdf_files)}")
+        print(f"🆕 New PDFs to process: {len(new_pdfs)}")
+        self.update_index_with_new_pdfs(new_pdfs)

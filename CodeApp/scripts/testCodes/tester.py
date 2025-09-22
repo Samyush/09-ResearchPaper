@@ -28,5 +28,7 @@ class Add:
         print(x + 1)
         return x + 1
 
+    adding(1)
+
 
 Add(3,3).add(3)
