@@ -1,4 +1,4 @@
-from scripts.extraction_chunking import ExtractionChunking
+from extraction_chunking import ExtractionChunking
 
 
 class Helper:
