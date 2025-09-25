@@ -1,6 +1,6 @@
 import os
 import json
-from utlity.env_loader import pdf_path, processed_log_files, embedding_path
+from utlity.env_loader import pdf_path, processed_log_files, embedding_path, chunking_text_path
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.vectorstores import FAISS
@@ -10,15 +10,19 @@ import os
 class ExtractionChunking:
 
     pdf_files = None
+    # to do initialize db
+    db = None
 
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=500,
-        chunk_overlap=50
+        chunk_size=2000,
+        chunk_overlap=400,
+        add_start_index=True
     )
     def __init__(self, custom_path=None):
         print("ExtractionChunking class initialized")
         # Further initialization or method calls can be added here
         self.pdf_files_path = custom_path if custom_path else pdf_path
+        #self.db = None
 
 # 2. Helper to yield file paths
 
@@ -42,6 +46,11 @@ class ExtractionChunking:
                 }
                 for chunk in splitter.split_documents([page_doc]):
                     chunk.metadata.update(metadata)
+                    # to write a code to see what is being written
+
+                    with open(chunking_text_path, "w") as f:
+                        json.dump(sorted(chunk), f, indent=2)
+
                     yield chunk
 
     # 4. Group into batches
@@ -63,8 +72,8 @@ class ExtractionChunking:
                 return set(json.load(f))
         return set()
 
-    @staticmethod
-    def save_processed(processed_set):
+
+    def save_processed(self,processed_set):
         with open(processed_log_files, "w") as f:
             json.dump(sorted(processed_set), f, indent=2)
 
@@ -77,28 +86,28 @@ class ExtractionChunking:
 
         # 1) Load (once) or create on first batch
         if os.path.exists(embedding_path):
-            db = FAISS.load_local(embedding_path, emb, allow_dangerous_deserialization=True)
+            self.db = FAISS.load_local(embedding_path, emb, allow_dangerous_deserialization=True)
         else:
-            db = None  # will create with first batch
+            self.db = None  # will create with first batch
         print("now we are here")
         # 2) Stream-add in batches (no giant lists in memory)
         total_added = 0
         for batch in self.batched(self.iter_chunks_from_pdfs(new_pdf_files, ExtractionChunking.splitter), n=256):
             if not batch:
                 continue
-            if db is None:
-                db = FAISS.from_documents(batch, emb)  # create index from first batch
+            if self.db is None:
+                self.db = FAISS.from_documents(batch, emb)  # create index from first batch
             else:
-                db.add_documents(batch)
+                self.db.add_documents(batch)
             total_added += len(batch)
 
-        if db is None:
+        if self.db is None:
             print("🟡 No chunks produced from the new PDFs.")
             return
 
         # 3) Save once at the end
-        db.save_local(embedding_path)
-        print(f"✅ Vector DB updated. Added {total_added} chunks.")
+        self.db.save_local(embedding_path)
+        print(f"✅ Vector self.db updated. Added {total_added} chunks.")
 
         # 4) Update processed log
         processed = ExtractionChunking.load_processed()

@@ -13,22 +13,34 @@ for filename in sorted(os.listdir(RAW_PDF_DIR)):
 
 
 class Add:
-    def __init__(self, a, b):
-        self.a = a
-        self.b = b
 
+    value = None
     def compute(self):
         return self.a + self.b
 
     def add(self, x):
+        self.value = 1000
         print(self.a + self.b + x)
         return self.a + self.b + x
 
-    def adding(self,x):
+    def adding(x):
+
+        print(f'{x} is the numper')
+
         print(x + 1)
         return x + 1
 
-    adding(1)
+    def __init__(self, a = 10, b = 10):
+        self.a = a
+        self.b = b
+
+        self.add(100)
 
 
-Add(3,3).add(3)
+
+    #adding(1)
+
+
+#Add(3,3).add(3)
+print(Add().value)
+Add()

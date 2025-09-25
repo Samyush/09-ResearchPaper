@@ -1,3 +1,6 @@
+#from CodeApp.scripts.utlity.initialize_sys import LLM
+from CodeApp.scripts.user_query import UserQuery
+from CodeApp.scripts.utlity.initialize_sys import InitializeSystem
 from extraction_chunking import ExtractionChunking
 
 
@@ -15,7 +18,8 @@ class Extra:
 
 class Final:
     def complete(self):
-        print("Final is completing")
+        answer = UserQuery().query_answer("what is the over all news about?")
+        print(f"Final is completing {answer}")
 class Main:
     def __init__(self):
         print("Main class initialized")
@@ -32,5 +36,8 @@ class Main:
 # main = Main()
 
 if __name__ == "__main__":
+    #LLM().initialize_llm()
+    InitializeSystem()
+    #below code have to change in future to direct it from being run only when new pdf loaded
     ExtractionChunking().hit()
     Main()
