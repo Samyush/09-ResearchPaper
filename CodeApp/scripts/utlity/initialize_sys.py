@@ -33,7 +33,9 @@ class InitializeSystem:
         emb = HuggingFaceEmbeddings(model_name="BAAI/bge-m3")
 
         if os.path.exists(embedding_path):
-            self.db = FAISS.load_local(embedding_path, emb, allow_dangerous_deserialization=True)
+            db = FAISS.load_local(embedding_path, emb, allow_dangerous_deserialization=True)
+            #print(self.db)
+            return db
         else:
             #update new pdf to do
             self.db = None  # will create with first batch

@@ -10,7 +10,7 @@ class AnswerRetriever:
 
 ###
 # 2) Pull all Documents stored inside FAISS (texts + metadata)
-    def all_docs_from_faiss(db: FAISS) -> List:
+    def all_docs_from_faiss(self, db: FAISS) -> List:
         # db.index_to_docstore_id: mapping idx -> docstore key
         # db.docstore.search(ids) -> returns Documents
         ids = list(db.index_to_docstore_id.values())
@@ -62,15 +62,14 @@ class AnswerRetriever:
     #     ensemble_retriever = EnsembleRetriever(retrievers=[vectorstore_retreiver,keyword_retriever],weights=[0.3, 0.7])
     #     return ensemble_retriever
 
-
-    def retrieve_relevant_docs(question, ensemble_retriever):
+    def retrieve_relevant_docs(self, question, ensemble_retriever):
         retrieved_docs = ensemble_retriever.invoke(question)
         print("Retrieved Docs:\n")
         print(retrieved_docs)
         docs_content = "\n\n".join(doc.page_content for doc in retrieved_docs)
         return docs_content
 
-    def generate_answer(context, question, llm, prompt_template):
+    def generate_answer(self, context, question, llm, prompt_template):
         prompt_input = {
             "context": context,
             "question": question

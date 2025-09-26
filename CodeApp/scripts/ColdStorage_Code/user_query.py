@@ -1,5 +1,4 @@
-from CodeApp.scripts.answerRetriever import AnswerRetriever
-from CodeApp.scripts.extraction_chunking import ExtractionChunking
+from CodeApp.scripts.ColdStorage_Code.answerRetriever import AnswerRetriever
 from CodeApp.scripts.utlity.initialize_sys import InitializeSystem
 
 
@@ -49,8 +48,10 @@ class UserQuery:
         custom_rag_prompt = self.obj.create_custom_prompt_template()
 
         # have to create a different system loader
+
+        db_loaded = InitializeSystem().initialize_db()
         #to load the db from an external instance
-        hybrid_retriever = self.obj.build_hybrid_retriever_from_faiss(InitializeSystem.db)
+        hybrid_retriever = self.obj.build_hybrid_retriever_from_faiss(db_loaded)
         #hybrid_retriever = self.obj.initialize_hybrid_retriever(ExtractionChunking.db,chunks)
         answer = self.process_question(question, hybrid_retriever, llm, custom_rag_prompt)
         return answer
