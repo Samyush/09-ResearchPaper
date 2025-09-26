@@ -4,7 +4,7 @@ from langchain_community.vectorstores import FAISS
 from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 
-from CodeApp.scripts.extraction_chunking import ExtractionChunking
+from CodeApp.scripts.ColdStorage_Code_NotInUse.extraction_chunking import ExtractionChunking
 from CodeApp.scripts.utlity.env_loader import GROQ_API_KEY, embedding_path
 
 
