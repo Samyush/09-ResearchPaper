@@ -1,6 +1,6 @@
 # user_query.py (outline)
-from new_InitializeSystem import InitializeSystem
-from new_answerRetriever import AnswerRetriever
+from CodeApp.scripts.utlity.InitializeSystem import InitializeSystem
+from cAnswerRetriever import AnswerRetriever
 
 class UserQuery:
     def __init__(self):

@@ -3,8 +3,9 @@ from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_groq import ChatGroq
 
-from new_extraction_chunking import ExtractionChunking
-from utlity.env_loader import GROQ_API_KEY, embedding_path
+from CodeApp.scripts.cExtraction_chunking import ExtractionChunking
+from CodeApp.scripts.utlity.env_loader import GROQ_API_KEY, embedding_path
+
 
 class InitializeSystem:
 

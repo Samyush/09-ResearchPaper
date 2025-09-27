@@ -1,13 +1,11 @@
-# main.py
+# iMain.py
 import argparse
-import sys
 import time
-from pathlib import Path
 
 # your modules (adjust import paths if your package layout differs)
-from new_extraction_chunking import ExtractionChunking  # your ingestion class
-from new_InitializeSystem import InitializeSystem          # FAISS + LLM loader
-from new_answerRetriever import AnswerRetriever             # hybrid retriever builder
+from cExtraction_chunking import ExtractionChunking  # your ingestion class
+from CodeApp.scripts.utlity.InitializeSystem import InitializeSystem          # FAISS + LLM loader
+from cAnswerRetriever import AnswerRetriever             # hybrid retriever builder
 
 def run_ingest(pdf_dir: str | None = None, batch_size: int = 256):
     t0 = time.time()
@@ -66,7 +64,7 @@ if __name__ == "__main__":
 ##how to
 ##
 # 1) Ingest (will process only new PDFs, update FAISS, write corpus.jsonl.gz)
-#python command.py ingest --pdf-dir /path/to/pdfs
+#python iCommand.py ingest --pdf-dir /path/to/pdfs
 
 # 2) Query (instant BM25 cold start from cache/snapshot)
-#python command.py query "what is the overall news about?"
+#python iCommand.py query "what is the overall news about?"
