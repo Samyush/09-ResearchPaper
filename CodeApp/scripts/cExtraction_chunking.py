@@ -10,19 +10,17 @@ from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain.schema import Document
 
+from CodeApp.scripts.utlity.env_loader import pdf_path, processed_log_files, embedding_path, CORPUS_PATH
+
+
 # ---- your env values
 
-from utlity.env_loader import (
-    pdf_path,
-    processed_log_files,
-    embedding_path,
-    chunking_text_path,  # keep if you need; we won't write per-chunk anymore
-)
+
 
 # ---- extra snapshot/cache paths (optional but helpful at scale)
-CORPUS_PATH = Path("corpus.jsonl.gz")   # a compact snapshot of all chunks
-BM25_CACHE_DIR = Path(".bm25_cache")    # if later you cache BM25
-BM25_CACHE_DIR.mkdir(exist_ok=True)
+# CORPUS_PATH = Path("corpus.jsonl.gz")   # a compact snapshot of all chunks
+# BM25_CACHE_DIR = Path(".bm25_cache")    # if later you cache BM25
+# BM25_CACHE_DIR.mkdir(exist_ok=True)
 
 
 class ExtractionChunking:

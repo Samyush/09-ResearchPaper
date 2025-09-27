@@ -18,7 +18,8 @@ class InitializeSystem:
     def initialize_llm(self):
         # CORRECT param: groq_api_key (lowercase)
         return ChatGroq(
-            groq_api_key=GROQ_API_KEY,
+            #groq_api_key=GROQ_API_KEY,
+            groq_api_key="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",
             model=self.modelName,
             temperature=0.3,
         )

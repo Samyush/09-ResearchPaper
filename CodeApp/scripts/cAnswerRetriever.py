@@ -6,11 +6,14 @@ from langchain_community.vectorstores import FAISS
 from langchain.schema import Document
 
 from CodeApp.scripts.utlity.bm25_cache import load_or_build_bm25_from_snapshot
+from CodeApp.scripts.utlity.env_loader import CORPUS_PATH, BM25_CACHE_DIR
+
+
 # paths you already use in your project:
 #from config_paths import BM25_CACHE_DIR, CORPUS_PATH  # or define Path("corpus.jsonl.gz"), Path(".bm25_cache")
 # if you don't have config_paths.py, just set:
 
-CORPUS_PATH = Path("corpus.jsonl.gz"); BM25_CACHE_DIR = Path(".bm25_cache")
+#CORPUS_PATH = Path("corpus.jsonl.gz"); BM25_CACHE_DIR = Path(".bm25_cache")
 
 class AnswerRetriever:
 

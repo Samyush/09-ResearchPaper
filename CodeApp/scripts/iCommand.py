@@ -2,10 +2,27 @@
 import argparse
 import time
 
+from CodeApp.scripts.cExtraction_chunking import ExtractionChunking
+
+
 # your modules (adjust import paths if your package layout differs)
-from cExtraction_chunking import ExtractionChunking  # your ingestion class
-from CodeApp.scripts.utlity.InitializeSystem import InitializeSystem          # FAISS + LLM loader
-from cAnswerRetriever import AnswerRetriever             # hybrid retriever builder
+  # your ingestion class
+# from CodeApp.scripts.utlity.InitializeSystem import InitializeSystem          # FAISS + LLM loader
+# from cAnswerRetriever import AnswerRetriever             # hybrid retriever builder
+# from langchain.prompts import ChatPromptTemplate
+
+
+# # --- warm, global state (created once) ---
+# _sys = InitializeSystem()
+# _LLM = _sys.initialize_llm()
+# _DB  = InitializeSystem.get_db()
+# _RET_BUILDER = AnswerRetriever()
+# _HYBRID = _RET_BUILDER.build_hybrid_retriever_from_faiss(_DB)
+#
+# _PROMPT = ChatPromptTemplate.from_template(
+#     "Answer strictly from the context. If not found, say you don't know.\n\n"
+#     "Question: {question}\n\nContext:\n{context}"
+# )
 
 def run_ingest(pdf_dir: str | None = None, batch_size: int = 256):
     t0 = time.time()
@@ -13,23 +30,8 @@ def run_ingest(pdf_dir: str | None = None, batch_size: int = 256):
     ec.hit()  # will detect new PDFs, update FAISS, write corpus.jsonl.gz
     print(f"✅ Ingest done in {time.time()-t0:.1f}s")
 
-def run_query(question: str):
+def run_query(question: str, llm, hybrid, prompt):
     # 1) LLM + FAISS
-    sys_init = InitializeSystem()
-    llm = sys_init.initialize_llm()
-    db = InitializeSystem.get_db()
-
-    # 2) Hybrid retriever (FAISS vector + BM25 from snapshot cache)
-    retriever = AnswerRetriever()
-    hybrid = retriever.build_hybrid_retriever_from_faiss(db)
-
-    # 3) Simple prompt & answer
-    from langchain.prompts import ChatPromptTemplate
-    prompt = ChatPromptTemplate.from_template(
-        "Answer strictly from the context. If not found, say you don't know.\n\n"
-        "Question: {question}\n\nContext:\n{context}"
-    )
-
     # minimal process_question inline (replace with your own if you have one)
     docs = hybrid.get_relevant_documents(question)
     context = "\n\n".join(d.page_content for d in docs)
@@ -37,6 +39,7 @@ def run_query(question: str):
     result = llm.invoke(messages)
     print("\n=== Answer ===")
     print(getattr(result, "content", str(result)))
+    return {"answer": getattr(result, "content", str(result))}
 
 def command(argv=None):
     parser = argparse.ArgumentParser(prog="news-rag")
