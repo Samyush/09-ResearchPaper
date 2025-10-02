@@ -2,10 +2,10 @@ langchain
 langchain-community
 langchain-huggingface
 langchain-groq
-faiss-cpu
+faiss-gpu
 sentence-transformers
 python-dotenv
 tqdm
 pypdf
 rank-bm25
-
+python-multipart
