@@ -1,14 +1,13 @@
 # rag_service.py
 import shutil
 import uuid
+import threading
+
 from pathlib import Path
 from typing import List
-
-from fastapi import FastAPI, UploadFile, File, HTTPException
-import threading
-from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
-
+from langchain.prompts import ChatPromptTemplate
+from fastapi import FastAPI, UploadFile, File, HTTPException
 from CodeApp.scripts.cAnswerRetriever import AnswerRetriever
 from CodeApp.scripts.cExtraction_chunking import ExtractionChunking
 from CodeApp.scripts.iCommand import run_query, run_ingest
@@ -16,12 +15,6 @@ from CodeApp.scripts.utlity.InitializeSystem import InitializeSystem
 from CodeApp.scripts.utlity.env_loader import pdf_path
 
 # api.py
-import threading
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-
-from langchain.prompts import ChatPromptTemplate
-
 app = FastAPI(title="api")
 
 # ---------- globals ----------
