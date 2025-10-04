@@ -8,4 +8,5 @@ python-dotenv
 tqdm
 pypdf
 rank-bm25
-
+python-multipart
+fastapi
