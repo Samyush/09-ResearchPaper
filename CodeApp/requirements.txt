@@ -1,12 +1,15 @@
-langchain
-langchain-community
+langchain==0.1.20
 langchain-huggingface
+langchain-community==0.0.38
 langchain-groq
 faiss-cpu
 sentence-transformers
+transformers
 python-dotenv
 tqdm
 pypdf
 rank-bm25
 python-multipart
 fastapi
+uvicorn
+huggingface_hub[hf_xet]

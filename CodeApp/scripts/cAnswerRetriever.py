@@ -1,9 +1,9 @@
 # answerRetriever.py
 from pathlib import Path
 from typing import List
-from langchain.retrievers import EnsembleRetriever
+from langchain.retrievers.ensemble import EnsembleRetriever
 from langchain_community.vectorstores import FAISS
-from langchain.schema import Document
+from langchain_core.documents import Document
 
 from CodeApp.scripts.utlity.bm25_cache import load_or_build_bm25_from_snapshot
 from CodeApp.scripts.utlity.env_loader import CORPUS_PATH, BM25_CACHE_DIR

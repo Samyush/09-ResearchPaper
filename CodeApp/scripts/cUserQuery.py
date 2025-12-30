@@ -8,7 +8,7 @@ class UserQuery:
         # self.obj = self.ret  # if you keep using self.obj in your codebase
 
     def create_custom_prompt_template(self):
-        from langchain.prompts import ChatPromptTemplate
+        from langchain_core.prompts import ChatPromptTemplate
         template = """Answer the question strictly using the given context.
         If the answer is not in the context, say you don't know.
         Question: {question}

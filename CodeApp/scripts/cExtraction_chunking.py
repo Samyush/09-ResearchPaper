@@ -4,11 +4,11 @@ import gzip
 from pathlib import Path
 from typing import Iterable, Iterator, List, Optional
 
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain.schema import Document
+from langchain_core.documents import Document
 
 from CodeApp.scripts.utlity.env_loader import pdf_path, processed_log_files, embedding_path, CORPUS_PATH
 
