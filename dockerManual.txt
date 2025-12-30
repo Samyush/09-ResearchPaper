@@ -1,0 +1,121 @@
+==============================
+FASTAPI + FAISS + HuggingFace
+DOCKER HUB COMPLETE GUIDE
+==============================
+
+Step 0: Pre-requisites
+----------------------
+- Docker Desktop installed and running
+- Docker Hub account exists (username: samyush)
+- Decide on repository name: chat-api
+- Decide on tag: chatapi
+
+Step 1: Log in to Docker Hub
+----------------------------
+Open PowerShell:
+
+docker login
+
+Enter your Docker Hub username (samyush) and password/token.
+You should see: Login Succeeded
+
+Step 2: Check local Docker images
+---------------------------------
+docker images
+
+Example output:
+
+IMAGE                TAG       IMAGE ID
+chat-api             chatapi   4de9f11ca66f
+codeapp-app          latest    4de9f11ca66f
+
+Step 3: Tag your image for Docker Hub
+-------------------------------------
+docker tag chat-api:chatapi samyush/chat-api:chatapi
+
+Verify:
+
+docker images
+
+You should see:
+
+REPOSITORY            TAG       IMAGE ID
+samyush/chat-api      chatapi   4de9f11ca66f
+
+Step 4: Create repository on Docker Hub
+---------------------------------------
+1. Go to: https://hub.docker.com/repositories
+2. Click "Create Repository"
+3. Name it: chat-api
+4. Choose visibility: Public or Private
+5. Click "Create"
+
+Step 5: Push the image to Docker Hub
+------------------------------------
+docker push samyush/chat-api:chatapi
+
+Docker will upload the image. Wait until all layers are uploaded.
+
+Step 6: Verify image on Docker Hub
+----------------------------------
+Go to: https://hub.docker.com/r/samyush/chat-api/tags
+You should see tag: chatapi
+
+Step 7: Pull the image on another machine or environment
+--------------------------------------------------------
+docker pull samyush/chat-api:chatapi
+
+Step 8: Run the image
+---------------------
+docker run -p 8000:8000 samyush/chat-api:chatapi
+
+Visit: http://localhost:8000 to confirm it works.
+
+==============================
+DOCKERFILE TEMPLATE
+==============================
+
+# Dockerfile
+# Use official Python 3.11 image
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements first (for caching)
+COPY requirements.txt .
+
+# Upgrade pip and install dependencies
+RUN pip install --upgrade pip
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy project files
+COPY . .
+
+# Expose FastAPI port
+EXPOSE 8000
+
+# Optional: Pre-download HuggingFace model for faster startup
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-m3')"
+
+# Command to run FastAPI app
+CMD ["uvicorn", "scripts.iMain:app", "--host", "0.0.0.0", "--port", "8000"]
+
+==============================
+DOCKER BUILD, TAG & PUSH COMMANDS
+==============================
+
+# Build the Docker image
+docker build -t chat-api:chatapi .
+
+# Tag image for Docker Hub
+docker tag chat-api:chatapi samyush/chat-api:chatapi
+
+# Push to Docker Hub
+docker push samyush/chat-api:chatapi
+
+# Pull from Docker Hub on another machine or environment
+docker pull samyush/chat-api:chatapi
+
+# Run the container
+docker run -p 8000:8000 samyush/chat-api:chatapi

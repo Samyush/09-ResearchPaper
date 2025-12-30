@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: codeapp_api
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/CodeApp/data
+    restart: always
+    environment:
+      - PYTHONPATH=/app
+    # env_file:
+    #   - .env  # Uncomment if you have a .env file
